@@ -61,13 +61,9 @@ def main():
     parser.add_argument("--conf", type=float, default=0.4, help="minimum confidence to show a box")
     args = parser.parse_args()
 
-    # Apple Silicon Macs have a GPU that PyTorch can use through "mps" (Apple's Metal
-    # framework). It's several times faster than the CPU, which matters when every
-    # frame has to be processed live. On other machines we fall back to the CPU.
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     yolo = YOLO(args.weights)
 
-    # Camera 0 is normally the built-in webcam; any external cameras are 1, 2, ...
     cam = cv2.VideoCapture(args.camera)
     if not cam.isOpened():
         raise SystemExit(f"Could not open camera {args.camera} "

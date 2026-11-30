@@ -75,3 +75,19 @@ what do i need to write in the background review for this proposal and project m
 
 
 
+What needs to be done ->  deep ensemble from  4-5 training runs, havent been able to do this yet as it would take a few days on my mac so need to find a place with a gpu - to which i then run each copy on the same frame and match up similar bounding boxes per model then measure the uncertainty ( this could be, how many detected the item, how far away the bounding box is and what the confindence score displays)
+
+To keep unseen data - the HARRIS dataset will always be unseen 
+
+questions: 
+
+  -  where can i get gpu access to train my model as it would take a long time for me to train at home - -
+  -  for MC Dropout, is the last layer drop out enough for this project as its the simplest to implement if it reaches the right conclusion\
+  -  for low light, can i just synthetically darken the images to test or is actual low light needed -- resource found @ ExDark dataset which has darkened images. -- 
+  -  should i remove near-duplicate images from the dataset as kaggle is huge and likely contains duplicate images from similar feeds -- yes 
+  -  there is a class imbalance for the images, should i rebalance?
+  -  one uncertainty number what should it be, should it be the entropy of the class probabilities, box variance or a mix of them both. -- class entropy would be a good one, but make sure to see what would be the best thing to do. 
+
+    so if we can get all of this sorted and written up by the end of the meeting we should be at good standings,
+
+
