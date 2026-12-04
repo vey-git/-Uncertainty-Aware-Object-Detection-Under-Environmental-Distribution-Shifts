@@ -15,7 +15,24 @@ python train.py
 
 # 3. Run the live webcam detector with the trained weights
 python main.py --weights runs/weapons/weights/best.pt
+
+# 4. Run the unit tests (the two real-dataset checks take a minute or two)
+python -m pytest -v
+
+# 5. Check the dataset on its own, or make the corruption figure for the report
+python check_dataset.py
+python make_corruption_figure.py
 ```
+
+## Code
+
+| File | What it does |
+|---|---|
+| `uncertainty/metrics.py` | IoU and detection matching, ECE, AUROC, Spearman's rho |
+| `uncertainty/belief.py` | Belief filter: Bayes' rule per tracked object |
+| `uncertainty/corruptions.py` | Low light, blur, noise and occlusion at severity 0-5 |
+| `check_dataset.py` | No image in two splits; every label is gun or knife |
+| `tests/` | Unit tests for all of the above (pytest) |
 
 ## Datasets
 
